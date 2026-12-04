@@ -36,12 +36,13 @@ class WebsisController extends Controller
     }
     public function sesion(Request $request)
     {
+        $tiempoJS = $this->obtenerTiempoJS();
         if ($request->input('idCodigo') === "CJR6877") {
             session(['sesion' => true]);
             return $this->inicio();
         } else {
-            $mensaje = "El codigo de acceso es incorrecto";
-            return view('login', compact('mensaje'));
+            $mensaje = "El Código de Verificación es incorrecto";
+            return view('login', compact('mensaje', 'tiempoJS'));
         }
     }
     public function inicio()
